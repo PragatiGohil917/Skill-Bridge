@@ -1,0 +1,343 @@
+/* =====================================================================
+   SkillBridge — Student Skill & Internship Portal
+   Design System & Custom Stylesheet
+   Palette: Professional Deep Navy, Soft Blue, Crisp White & Accents
+   ===================================================================== */
+
+:root {
+  --sb-navy-900: #0a0f1d;
+  --sb-navy-800: #0f172a;
+  --sb-navy-700: #1e293b;
+  --sb-navy-600: #334155;
+  --sb-blue-600: #2563eb;
+  --sb-blue-500: #3b82f6;
+  --sb-blue-100: #dbeafe;
+  --sb-blue-50:  #eff6ff;
+  --sb-gray-50:  #f8fafc;
+  --sb-gray-100: #f1f5f9;
+  --sb-gray-200: #e2e8f0;
+  --sb-gray-400: #94a3b8;
+  --sb-gray-600: #475569;
+  --sb-success:  #10b981;
+  --sb-warning:  #f59e0b;
+  --sb-danger:   #ef4444;
+  --sb-card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --sb-card-shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--sb-navy-800);
+  background-color: var(--sb-gray-50);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* Typography Helpers */
+.text-navy {
+  color: var(--sb-navy-800) !important;
+}
+.text-navy-muted {
+  color: var(--sb-gray-600) !important;
+}
+.bg-navy {
+  background-color: var(--sb-navy-800) !important;
+  color: #ffffff;
+}
+
+/* Navbar */
+.sb-navbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--sb-gray-200);
+  transition: all 0.2s ease;
+}
+.sb-navbar .navbar-brand {
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--sb-navy-800);
+  letter-spacing: -0.02em;
+}
+.sb-navbar .navbar-brand span {
+  color: var(--sb-blue-600);
+}
+.sb-navbar .nav-link {
+  font-weight: 500;
+  color: var(--sb-navy-600);
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  transition: all 0.15s ease-in-out;
+}
+.sb-navbar .nav-link:hover,
+.sb-navbar .nav-link.active {
+  color: var(--sb-blue-600);
+  background-color: var(--sb-blue-50);
+}
+
+/* Cards & Surfaces */
+.card {
+  border-radius: 12px;
+  border: 1px solid var(--sb-gray-200);
+  box-shadow: var(--sb-card-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sb-card-shadow-hover);
+}
+.card-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--sb-gray-200);
+  font-weight: 600;
+  padding: 1rem 1.25rem;
+}
+
+/* Buttons */
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+  padding: 0.55rem 1.15rem;
+  transition: all 0.2s ease;
+}
+.btn-primary {
+  background-color: var(--sb-blue-600);
+  border-color: var(--sb-blue-600);
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+.btn-outline-primary {
+  color: var(--sb-blue-600);
+  border-color: var(--sb-blue-600);
+}
+.btn-outline-primary:hover {
+  background-color: var(--sb-blue-600);
+  color: #ffffff;
+}
+
+/* Hero Section */
+.hero-section {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #1d4ed8 100%);
+  color: #ffffff;
+  padding: 4.5rem 0 5rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero-section::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-radial-gradient: circle at 80% 20%, rgba(59, 130, 246, 0.15), transparent 50%;
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.35rem 0.9rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #93c5fd;
+}
+
+/* Stats Counter Box */
+.stat-widget {
+  background: #ffffff;
+  border: 1px solid var(--sb-gray-200);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--sb-card-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.stat-widget .stat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+.stat-widget .stat-number {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--sb-navy-800);
+  line-height: 1.1;
+}
+.stat-widget .stat-label {
+  color: var(--sb-gray-600);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
+}
+
+/* Sidebar Navigation */
+.sb-sidebar {
+  background: #ffffff;
+  border-right: 1px solid var(--sb-gray-200);
+  min-height: calc(100vh - 65px);
+  padding: 1.5rem 1rem;
+}
+.sb-sidebar .sidebar-heading {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sb-gray-400);
+  padding: 0 0.75rem;
+  margin-bottom: 0.5rem;
+  margin-top: 1rem;
+}
+.sb-sidebar .nav-link {
+  color: var(--sb-navy-700);
+  font-weight: 500;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.25rem;
+  transition: all 0.15s ease-in-out;
+}
+.sb-sidebar .nav-link i {
+  font-size: 1.15rem;
+  color: var(--sb-gray-600);
+  transition: color 0.15s ease;
+}
+.sb-sidebar .nav-link:hover {
+  background-color: var(--sb-blue-50);
+  color: var(--sb-blue-600);
+}
+.sb-sidebar .nav-link:hover i {
+  color: var(--sb-blue-600);
+}
+.sb-sidebar .nav-link.active {
+  background-color: var(--sb-blue-600);
+  color: #ffffff;
+}
+.sb-sidebar .nav-link.active i {
+  color: #ffffff;
+}
+
+/* Badges */
+.badge {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Profile Completion Ring / Progress */
+.progress {
+  border-radius: 10px;
+  background-color: var(--sb-gray-200);
+}
+.progress-bar {
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--sb-blue-500), var(--sb-blue-600));
+}
+
+/* Empty States */
+.empty-state {
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+.empty-state .empty-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: var(--sb-blue-50);
+  color: var(--sb-blue-600);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  padding-left: 1.5rem;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 6px;
+  width: 2px;
+  background-color: var(--sb-gray-200);
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 1.25rem;
+}
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -1.5rem;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--sb-blue-600);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px var(--sb-blue-100);
+}
+
+/* Custom Skill Pill */
+.skill-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: #ffffff;
+  border: 1px solid var(--sb-gray-200);
+  border-radius: 30px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--sb-navy-700);
+  transition: all 0.15s ease;
+}
+.skill-pill:hover {
+  border-color: var(--sb-blue-500);
+  background-color: var(--sb-blue-50);
+}
+
+/* Footer */
+.sb-footer {
+  background-color: var(--sb-navy-900);
+  color: #94a3b8;
+  padding: 3rem 0 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+.sb-footer a {
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.sb-footer a:hover {
+  color: #ffffff;
+}
+
+/* Responsive tweaks */
+@media (max-width: 991.98px) {
+  .sb-sidebar {
+    min-height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--sb-gray-200);
+    padding: 1rem;
+  }
+}
