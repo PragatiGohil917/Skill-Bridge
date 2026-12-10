@@ -1,265 +1,275 @@
-# SkillBridge — Student Skill & Internship Portal
-> **"Connect Skills with Opportunities."**
+<div align="center">
 
-SkillBridge is a complete, full-stack, college-ready web application designed for campus placement cells and higher education institutions. It connects verified student competencies with curated internship opportunities, featuring transparent milestone tracking, tamper-resistant PDF resume intake, and comprehensive administrative analytics.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:382344,50:70418F,100:E879AB&height=220&section=header&text=PRAGATI%20GOHIL&fontSize=48&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Aspiring%20Software%20Developer&descAlignY=60&descSize=20" width="100%" />
 
----
+# Hello, World! 👋
 
-## 1. Project Overview & Problem Statement
+### I'm Pragati Gohil
 
-### Problem Statement
-Traditional higher education campus recruitment and internship drives frequently suffer from fragmented workflows:
-- Students submit resumes via unorganized email threads or spreadsheets without status feedback.
-- Placement cells lack structured oversight regarding student technical capabilities and verification.
-- Insecure job boards are inundated with unverified external job advertisements, spam, and non-transparent hiring processes.
-- Lack of centralized auditing results in lost records, duplicate submissions, and data privacy vulnerabilities.
+**BCA Student | Web Development Enthusiast | Aspiring Developer**
 
-### Objectives
-1. **Centralized Platform:** Establish a unified portal for students and campus placement officers.
-2. **Skill Verification:** Catalog competencies using a categorized taxonomy and many-to-many database relationships.
-3. **Transparent Milestones:** Track application lifecycles (*Pending*, *Under Review*, *Accepted*, *Rejected*, *Withdrawn*) with reviewer notes and timestamps.
-4. **Security by Design:** Enforce prepared statements, CSRF protection, strict PDF MIME upload validation, progressive brute-force login throttling, and role-based access control (RBAC).
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3000&pause=1000&color=B58AD8&center=true&vCenter=true&width=600&lines=Welcome+to+my+GitHub!;Learning+%7C+Building+%7C+Growing;Turning+Ideas+Into+Reality;Building+Projects+With+Purpose" />
+
+<br>
+
+<img src="https://komarev.com/ghpvc/?username=PragatiGohil917&style=for-the-badge&color=70418F&label=PROFILE+VIEWS" />
+
+</div>
 
 ---
 
-## 2. Technology Stack
+## 🌸 ABOUT ME
 
-- **Server-Side Engine:** PHP 8.x (Core PHP, procedural & object-oriented helpers)
-- **Database Architecture:** MySQL / MariaDB (InnoDB, UTF-8 `utf8mb4_unicode_ci`, Foreign Key constraints)
-- **Database Abstraction:** Centralized PDO (PHP Data Objects) with Exception Mode and prepared statements
-- **Frontend Presentation:** HTML5, CSS3, Vanilla JavaScript, Bootstrap 5.3 (Self-contained offline assets included)
-- **Web Server:** Apache via XAMPP
-- **No Heavy Frameworks:** Pure Core PHP without Laravel, React, or Node.js dependencies.
+Hi! I'm **Pragati Gohil**, a BCA student passionate about technology, creativity, and building meaningful digital experiences.
 
----
+- 🎓 Bachelor of Computer Applications (BCA)
+- 💻 Interested in Web Development and Software Engineering
+- 🚀 Enjoy building practical, real-world projects
+- 🧠 Interested in programming and problem-solving
+- 🌱 Always learning and exploring new technologies
+- ✨ Believe in learning through practical experience
 
-## 3. Directory Structure
-
-```text
-C:\xampp\htdocs\skillbridge\
-├── index.php                      # Public responsive landing page
-├── login.php                      # Multi-role authentication with progressive throttling
-├── register.php                   # Student registration portal (public cannot create admin)
-├── logout.php                     # Secure session termination controller
-├── setup-admin.php                # CLI & one-time token browser admin initializer
-├── serve-resume.php               # Authorized PDF resume streaming controller
-├── test_suite.php                 # Automated test suite (15 integration checks)
-├── config/
-│   ├── config.php                 # Global constants, paths, and security headers
-│   └── database.php               # Centralized PDO singleton with diagnostics
-├── includes/
-│   ├── auth.php                   # RBAC & authentication guards
-│   ├── csrf.php                   # Cryptographic CSRF token generators & validators
-│   ├── functions.php              # XSS escaping, profile scoring, notification helpers
-│   ├── header.php                 # Global navbar & responsive header
-│   ├── footer.php                 # Footer, institutional metadata & scripts
-│   ├── student_sidebar.php        # Student panel side navigation
-│   └── admin_sidebar.php          # Admin control panel side navigation
-├── assets/
-│   ├── css/
-│   │   ├── bootstrap.min.css      # Offline Bootstrap 5.3 stylesheet
-│   │   ├── bootstrap-icons.min.css# Offline Bootstrap Icons stylesheet
-│   │   ├── style.css              # Custom SkillBridge design system
-│   │   └── fonts/                 # WOFF & WOFF2 icon font binaries
-│   └── js/
-│       ├── bootstrap.bundle.min.js# Offline Bootstrap JavaScript bundle
-│       └── app.js                 # Micro-interactions, confirmation dialogues, timers
-├── student/
-│   ├── dashboard.php              # Real student KPIs & application status feed
-│   ├── profile.php                # Student academic & biographical dossier editor
-│   ├── skills.php                 # Many-to-many technical skill assignments
-│   ├── internships.php            # Search, filter, sort & paginated listings
-│   ├── internship-details.php     # Comprehensive role overview & eligibility
-│   ├── apply.php                  # Strict PDF upload & cover letter submission
-│   ├── applications.php           # Status-tabbed application tracker
-│   ├── application-details.php    # Milestone timeline & voluntary withdrawal
-│   └── notifications.php          # In-app alerts & mark-as-read center
-├── admin/
-│   ├── dashboard.php              # Operational overview & live database KPI cards
-│   ├── students.php               # Student directory & account activation toggles
-│   ├── student-details.php        # Full student dossier, skills & application history
-│   ├── internships.php            # Internship listings management & safe deletion
-│   ├── internship-create.php      # Post new role with multi-skill mapping
-│   ├── internship-edit.php        # Update role details & synchronize requirements
-│   ├── applications.php           # Cross-role application evaluation list
-│   ├── application-details.php    # Detailed candidate review, status commitment & notes
-│   ├── skills.php                 # Skills catalog manager (prevents orphan relations)
-│   ├── reports.php                # Analytics summaries & safe CSV export
-│   └── settings.php               # Portal runtime parameters & brand text
-├── database/
-│   ├── schema.sql                 # Relational schema DDL (11 tables with constraints)
-│   └── seed.sql                   # Realistic demonstration dataset
-├── uploads/
-│   └── resumes/
-│       └── .htaccess              # Apache script execution deny rules
-├── README.md                      # Project manual & installation guide
-├── PROJECT_DOCUMENTATION.md       # College project report with Mermaid diagrams & DFD
-└── VIVA_QUESTIONS.md              # Comprehensive PHP & MySQL viva preparation guide
-```
+> "Every expert was once a beginner. Keep learning and keep building."
 
 ---
 
-## 4. Database Architecture Overview
+## 💻 TECHNOLOGIES & TOOLS
 
-SkillBridge utilizes **`skillbridge_db`** consisting of 11 relational tables:
+<div align="center">
 
-| Table Name | Purpose | Primary Key | Key Foreign Keys & Constraints |
-|---|---|---|---|
-| `users` | Accounts for both Students and Admins | `id` | Unique `email`, indexed `role` |
-| `student_profiles` | Academic background & portfolio | `id` | Unique `user_id` &rarr; `users(id)` ON DELETE CASCADE |
-| `skills` | Global catalog of technical competencies | `id` | Unique `name` |
-| `student_skills` | Student assigned skills & proficiencies | `id` | `student_id`, `skill_id`, Unique (`student_id`, `skill_id`) |
-| `internships` | Posted internship openings | `id` | `created_by` &rarr; `users(id)` ON DELETE SET NULL |
-| `internship_skills` | Prerequisite skills per internship | `id` | Unique (`internship_id`, `skill_id`) |
-| `applications` | Student submissions & PDF references | `id` | Unique (`internship_id`, `student_id`) — Prevents duplicate applications |
-| `application_status_history` | Audit trail of status transitions | `id` | `application_id`, `changed_by_user_id` |
-| `notifications` | In-app alerts for candidates | `id` | `user_id` &rarr; `users(id)` |
-| `settings` | Portal runtime configuration | `id` | Unique `setting_key` |
-| `login_attempts` | IP & email progressive throttling | `id` | Indexed (`ip_address`, `attempted_at`) |
+### Languages & Web Technologies
+
+<img src="https://skillicons.dev/icons?i=html,css,js,php,mysql,bootstrap" />
+
+### Development Tools
+
+<img src="https://skillicons.dev/icons?i=git,github,vscode" />
+
+</div>
 
 ---
 
-## 5. Installation & XAMPP Setup Instructions
+# 🚀 FEATURED PROJECT
 
-### Prerequisites
-- XAMPP with PHP 8.0+ and MySQL/MariaDB.
-- Project folder placed at: `C:\xampp\htdocs\skillbridge`.
+<div align="center">
 
-### Step 1: Start XAMPP Services
-1. Open the **XAMPP Control Panel**.
-2. Start both **Apache** and **MySQL**.
+<img src="https://img.shields.io/badge/FEATURED%20PROJECT-SKILLBRIDGE-70418F?style=for-the-badge&labelColor=382344" />
 
-### Step 2: Import Database Schema and Seed Data
-You can import the database using either **phpMyAdmin** or the **MySQL Command Line**:
+# 🌉 SkillBridge
 
-#### Option A: Via Command Line (Fastest)
-Open PowerShell or Command Prompt:
-```cmd
-cd C:\xampp\htdocs\skillbridge
-C:\xampp\mysql\bin\mysql.exe -u root < database\schema.sql
-C:\xampp\mysql\bin\mysql.exe -u root skillbridge_db < database\seed.sql
-```
+### Student Skill & Internship Portal
 
-#### Option B: Via phpMyAdmin
-1. Open browser: [http://localhost/phpmyadmin/](http://localhost/phpmyadmin/).
-2. Create a new database named: `skillbridge_db` (Collation: `utf8mb4_unicode_ci`).
-3. Click on **Import**, choose `database/schema.sql`, and execute.
-4. Click on **Import**, choose `database/seed.sql`, and execute.
+**"Connect Skills with Opportunities."**
 
----
+A full-stack, college-ready web application designed for campus placement cells and higher education institutions.
 
-## 6. Secure Administrator Initialization
+SkillBridge connects verified student competencies with curated internship opportunities and provides placement administrators with structured tools to manage applications, reviews, and reports.
 
-Public registration **strictly creates student accounts only** to prevent privilege escalation.
+</div>
 
-### Option A: Via PHP CLI (Recommended)
-Run the automated CLI setup command:
-```cmd
-"C:\xampp\php\php.exe" setup-admin.php --name="Portal Administrator" --email="admin@skillbridge.edu" --password="Admin@12345"
-```
-Or interactively:
-```cmd
-"C:\xampp\php\php.exe" setup-admin.php
-```
+### 🎯 THE PROBLEM WE SOLVE
 
-### Option B: Browser One-Time Token Fallback
-If browser setup is preferred before any admin exists:
-1. Navigate to: `http://localhost/skillbridge/setup-admin.php`.
-2. Inspect the generated token inside `config/.setup_token`.
-3. Complete the form. Upon creation, the setup token is deleted and web-based initialization is permanently locked.
+Traditional internship and campus recruitment processes often involve:
 
----
+- Unorganized resume submissions.
+- Lack of centralized student skill records.
+- No transparent application tracking.
+- Difficulty managing internship applications.
+- Data management and privacy challenges.
 
-## 7. How to Run & Verification Workflows
+### 💡 OUR SOLUTION
 
-The local URL to access the portal is:
-**[http://localhost/skillbridge/](http://localhost/skillbridge/)**
+SkillBridge provides a centralized platform for students and placement administrators to manage the internship journey efficiently.
 
-### Demonstration Credentials
+### ✨ KEY FEATURES
 
-| Role | Email | Password | Access Area |
-|---|---|---|---|
-| **Student (Pre-seeded)** | `student@skillbridge.edu` | `Student@123` | [Student Dashboard](http://localhost/skillbridge/login.php) |
-| **Administrator** | `admin@skillbridge.edu` | `Admin@12345` | [Admin Panel](http://localhost/skillbridge/login.php) |
+<table>
+<tr>
+<td width="50%" valign="top">
 
----
+<h3 align="center">🎓 STUDENT PORTAL</h3>
 
-## 8. Guided Testing Workflows
+- Student Registration & Login
+- Student Dashboard
+- Academic Profile Management
+- Technical Skills Management
+- Internship Search & Filters
+- Internship Details & Eligibility
+- PDF Resume Submission
+- Cover Letter Submission
+- Application Tracking
+- Application Withdrawal
+- In-app Notifications
 
-### Student Workflow
-1. Log in as `student@skillbridge.edu` with `Student@123`.
-2. Visit **My Profile** (`student/profile.php`): Fill in degree, university, graduation year, and bio. Observe profile strength bar dynamically update.
-3. Visit **My Skills** (`student/skills.php`): Add languages and frameworks (e.g. JavaScript, PHP).
-4. Visit **Browse Internships** (`student/internships.php`): Use search keyword, filter by Remote or On-site, filter by category.
-5. Click **Details & Apply** on an active role (e.g. "Full-Stack Web Development Intern").
-6. Upload a test `.pdf` resume file (up to 5MB) and write a short cover letter. Click **Submit Application**.
-7. Visit **My Applications** (`student/applications.php`): View the newly submitted application marked **Pending**.
-8. Click **Details**: Inspect the milestone timeline. Test voluntary **Withdraw Application**.
-9. Visit **Notifications** (`student/notifications.php`): Review in-app updates and mark as read.
+</td>
 
-### Administrator Workflow
-1. Log in as `admin@skillbridge.edu` with `Admin@12345`.
-2. Inspect the **Admin Dashboard** (`admin/dashboard.php`): View live KPIs populated from MySQL.
-3. Visit **Manage Internships** (`admin/internships.php`):
-   - Click **Post New Opening** (`admin/internship-create.php`): Publish a role with required skills.
-   - Click **Edit**: Update deadline or openings.
-   - Test Status Toggle (Active / Inactive).
-4. Visit **Manage Applications** (`admin/applications.php`):
-   - Filter by status or target role.
-   - Click **Review** on a candidate.
-   - Click **Open Resume in Viewer**: Inspect secure PDF streaming via `serve-resume.php`.
-   - Change status to **Under Review** or **Accepted**, enter internal review feedback, and click **Commit Status Update**.
-5. Check student notification: Log back into the student account to verify the instant status notification.
-6. Visit **Reports & Analytics** (`admin/reports.php`):
-   - Filter by date range.
-   - Click **Applications CSV**, **Students CSV**, or **Internships CSV** to download spreadsheet reports with CSV formula injection protection.
-7. Visit **Portal Settings** (`admin/settings.php`): Modify portal branding or toggle application intake.
+<td width="50%" valign="top">
+
+<h3 align="center">🛡️ ADMIN PORTAL</h3>
+
+- Administrative Dashboard
+- Student Account Management
+- Internship Management
+- Skills Catalog Management
+- Application Review
+- Application Status Updates
+- Reviewer Notes
+- Reports & Analytics
+- CSV Report Export
+- Portal Settings
+
+</td>
+</tr>
+</table>
 
 ---
 
-## 9. Automated Test Suite
+### ⚙️ TECHNOLOGY STACK
 
-SkillBridge includes an automated test suite verifying all database relations and security utilities. Run it anytime via CLI:
-```cmd
-"C:\xampp\php\php.exe" test_suite.php
-```
+<div align="center">
+
+<img src="https://img.shields.io/badge/PHP-8.x-777BB4?style=for-the-badge&logo=php&logoColor=white" />
+<img src="https://img.shields.io/badge/MySQL-Database-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
+<img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
+<img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" />
+<img src="https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
+<img src="https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white" />
+
+</div>
+
+| Component | Technology |
+|---|---|
+| Backend | Core PHP 8.x |
+| Database | MySQL / MariaDB |
+| Database Access | PDO |
+| Frontend | HTML5, CSS3 |
+| JavaScript | Vanilla JavaScript |
+| UI Framework | Bootstrap 5.3 |
+| Web Server | Apache |
+| Local Environment | XAMPP |
+
+### 🗄️ DATABASE ARCHITECTURE
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/DATABASE-skillbridge__db-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
+
+<img src="https://img.shields.io/badge/11-RELATIONAL%20TABLES-70418F?style=for-the-badge" />
+
+</div>
+
+The database contains 11 relational tables:
+
+- Users
+- Student Profiles
+- Skills
+- Student Skills
+- Internships
+- Internship Skills
+- Applications
+- Application Status History
+- Notifications
+- Settings
+- Login Attempts
+
+### 🔐 SECURITY IMPLEMENTATION
+
+Security is an important part of SkillBridge.
+
+- SQL Injection Protection using PDO Prepared Statements
+- Cross-Site Scripting (XSS) Protection
+- CSRF Token Validation
+- Secure Session Management
+- Role-Based Access Control
+- PDF File Upload Validation
+- Protected Resume Access
+- Progressive Login Throttling
+- CSV Formula Injection Protection
+
+### 🧪 TESTING
+
+SkillBridge includes an automated test suite with 15 integration checks to verify database relationships and security utilities.
 
 ---
 
-## 10. Security Controls Implemented
+## 👩‍💻 PROJECT CREDITS
 
-1. **SQL Injection Mitigation:** 100% prepared statements with parameterized queries across all database operations.
-2. **Cross-Site Scripting (XSS):** Context-aware output escaping via `e()` helper using `htmlspecialchars(..., ENT_QUOTES, 'UTF-8')`.
-3. **Cross-Site Request Forgery (CSRF):** Cryptographic session tokens validated on all POST state changes.
-4. **Session Fixation Prevention:** Session identifiers are regenerated upon login using `session_regenerate_id(true)`.
-5. **Secure Cookie Configuration:** `HttpOnly`, `SameSite=Lax`, and cookies-only session enforcement.
-6. **File Upload Restrictions:**
-   - Strict `.pdf` extension check.
-   - Binary MIME verification (`application/pdf`, `application/x-pdf`).
-   - 5 MB hard limit.
-   - Files stored with randomized hexadecimal names (`resume_{student_id}_{internship_id}_{hex}.pdf`).
-   - `.htaccess` rule inside `uploads/resumes/` disabling script execution (`php_flag engine off`, deny script execution).
-   - Document access routed through `serve-resume.php` which verifies user authentication and ownership before streaming.
-7. **Progressive Login Throttling:** Records IP and email attempts in `login_attempts` to lock out brute-force attacks after 5 consecutive failures.
-8. **CSV Formula Injection Defense:** Values starting with `=`, `+`, `-`, or `@` are sanitized with leading apostrophes.
+<div align="center">
+
+| Project Details | Information |
+|---|---|
+| Project Name | SkillBridge |
+| Developers | Pragati Gohil & Hirva Rathod |
+| Project Guide | Hiren Jogani |
+| Institution | Vishwabharti Girls College |
+| University | VNSGU, Surat |
+| Academic Year | 2026–2027 |
+
+</div>
 
 ---
 
-## 11. Common Errors and Troubleshooting
+## 📚 CURRENTLY EXPLORING
 
-| Symptom | Probable Cause | Resolution |
-|---|---|---|
-| **Database Connection Notice (Port 3306)** | MySQL service is stopped in XAMPP | Open XAMPP Control Panel and start MySQL. |
-| **Database 'skillbridge_db' does not exist** | Schema not imported | Run `mysql -u root < database\schema.sql`. |
-| **"Session Security Verification Failed"** | Form submitted after session timeout or without token | Refresh page and re-submit form. |
-| **File upload rejected: "Invalid file format"** | Non-PDF file uploaded | Upload valid PDF document ending in `.pdf`. |
-| **"You have already applied for this position"** | Duplicate submission attempt | Expected behavior; candidates may only submit one application per opening. |
+<div align="center">
+
+| Area | Interest |
+|---|---|
+| 🧩 Programming | Logic & Problem Solving |
+| 🐍 Python | Programming |
+| 🌐 Development | Advanced Web Development |
+| 🤖 AI & ML | Emerging Technologies |
+| 💡 Computer Science | Data Structures & Algorithms |
+
+</div>
 
 ---
 
-## 12. Future Enhancements
+## 🎯 MY GOALS
 
-- Email notification dispatch via SMTP / PHPMailer.
-- Multi-evaluator panel interview scoring.
-- Automated resume skill keyword matching against internship required competencies.
-- Certificate generation for completed internships.
+- Build meaningful real-world applications.
+- Strengthen programming fundamentals.
+- Improve problem-solving abilities.
+- Explore emerging technologies.
+- Contribute to open-source projects.
+- Grow as a software developer.
+
+---
+
+## 📊 MY GITHUB JOURNEY
+
+<div align="center">
+
+<img src="https://github-readme-stats.vercel.app/api?username=PragatiGohil917&show_icons=true&theme=tokyonight&hide_border=true" width="48%" />
+
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=PragatiGohil917&layout=compact&theme=tokyonight&hide_border=true" width="48%" />
+
+<br><br>
+
+<img src="https://streak-stats.demolab.com?user=PragatiGohil917&theme=tokyonight&hide_border=true" width="65%" />
+
+</div>
+
+---
+
+## 📬 LET'S CONNECT
+
+<div align="center">
+
+<a href="https://github.com/PragatiGohil917">
+<img src="https://img.shields.io/badge/GitHub-PragatiGohil917-181717?style=for-the-badge&logo=github" />
+</a>
+
+</div>
+
+---
+
+<div align="center">
+
+### 💜 THANK YOU FOR VISITING!
+
+**LEARN • BUILD • CREATE • GROW**
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:382344,50:70418F,100:E879AB&height=120&section=footer" width="100%" />
+
+</div>
